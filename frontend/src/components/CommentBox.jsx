@@ -53,7 +53,7 @@ const CommentBox = ({ selectedBlog }) => {
     useEffect(() => {
         const getAllCommentsOfBlog = async () => {
             try {
-                const res = await axios.get(`http://localhost:5000/api/v1/comment/${selectedBlog._id}/comment/all`)
+                const res = await axios.get(`https://mern-blog-website-cms.onrender.com/api/v1/comment/${selectedBlog._id}/comment/all`)
                 const data = res.data.comments
                 dispatch(setComment(data))
             } catch (error) {
@@ -66,7 +66,7 @@ const CommentBox = ({ selectedBlog }) => {
 
     const commentHandler = async () => {
         try {
-            const res = await axios.post(`http://localhost:5000/api/v1/comment/${selectedBlog._id}/create`, { content }, {
+            const res = await axios.post(`https://mern-blog-website-cms.onrender.com/api/v1/comment/${selectedBlog._id}/create`, { content }, {
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -99,7 +99,7 @@ const CommentBox = ({ selectedBlog }) => {
 
     const deleteComment = async (commentId) => {
         try {
-            const res = await axios.delete(`http://localhost:5000/api/v1/comment/${commentId}/delete`, {
+            const res = await axios.delete(`https://mern-blog-website-cms.onrender.com/api/v1/comment/${commentId}/delete`, {
                 withCredentials: true
             })
             if (res.data.success) {
@@ -119,7 +119,7 @@ const CommentBox = ({ selectedBlog }) => {
     const editCommentHandler = async (commentId) => {
         try {
             const res = await axios.put(
-                `http://localhost:5000/api/v1/comment/${commentId}/edit`,
+                `https://mern-blog-website-cms.onrender.com/api/v1/comment/${commentId}/edit`,
                 { content: editedContent },
                 {
                     withCredentials: true,
@@ -147,7 +147,7 @@ const CommentBox = ({ selectedBlog }) => {
      const likeCommentHandler = async (commentId) => {
          try {
              const res = await axios.get(
-                 `http://localhost:5000/api/v1/comment/${commentId}/like`,
+                 `https://mern-blog-website-cms.onrender.com/api/v1/comment/${commentId}/like`,
                  {
                      withCredentials: true,
                  }
@@ -172,7 +172,7 @@ const CommentBox = ({ selectedBlog }) => {
 
     return (
         <div>
-            <div className='flex gap-4 mb-4 items-center'>
+            <div className='flex items-center gap-4 mb-4'>
                 <Avatar>
                     <AvatarImage src={user.photoUrl} />
                     <AvatarFallback>CN</AvatarFallback>
@@ -189,18 +189,18 @@ const CommentBox = ({ selectedBlog }) => {
                 <Button onClick={commentHandler}><LuSend /></Button>
             </div>
             {
-                comment.length > 0 ? <div className='mt-7 bg-gray-100 dark:bg-gray-800 p-5 rounded-md'>
+                comment.length > 0 ? <div className='p-5 bg-gray-100 rounded-md mt-7 dark:bg-gray-800'>
                     {
                         comment.map((item, index) => {
                             return <div key={index} className='mb-4'>
                                 <div className='flex items-center justify-between'>
-                                    <div className='flex gap-3 items-start'>
+                                    <div className='flex items-start gap-3'>
                                         <Avatar>
                                             <AvatarImage src={item?.userId?.photoUrl} />
                                             <AvatarFallback>CN</AvatarFallback>
                                         </Avatar>
                                         <div className='mb-2 space-y-1 md:w-[400px]'>
-                                            <h1 className='font-semibold'>{item?.userId?.firstName} {item?.userId?.lastName} <span className='text-sm ml-2 font-light'>yesterday</span></h1>
+                                            <h1 className='font-semibold'>{item?.userId?.firstName} {item?.userId?.lastName} <span className='ml-2 text-sm font-light'>yesterday</span></h1>
                                             {editingCommentId === item?._id ? (
                                                 <>
                                                     <Textarea
@@ -208,7 +208,7 @@ const CommentBox = ({ selectedBlog }) => {
                                                         onChange={(e) => setEditedContent(e.target.value)}
                                                         className="mb-2 bg-gray-200 dark:bg-gray-700"
                                                     />
-                                                    <div className="flex py-1 gap-2">
+                                                    <div className="flex gap-2 py-1">
                                                         <Button size="sm" onClick={() => editCommentHandler(item._id)}>Save</Button>
                                                         <Button size="sm" variant="outline" onClick={() => setEditingCommentId(null)}>Cancel</Button>
                                                     </div>
@@ -217,10 +217,10 @@ const CommentBox = ({ selectedBlog }) => {
                                                 <p className=''>{item?.content}</p>
                                             )}
                                             {/* <p className=''>{item.content}</p> */}
-                                            <div className='flex gap-5 items-center'>
-                                                <div className='flex gap-2 items-center'>
+                                            <div className='flex items-center gap-5'>
+                                                <div className='flex items-center gap-2'>
                                                     <div
-                                                        className='flex gap-1 items-center cursor-pointer'
+                                                        className='flex items-center gap-1 cursor-pointer'
                                                         onClick={() => likeCommentHandler(item._id)}
                                                     >
                                                         {
@@ -232,7 +232,7 @@ const CommentBox = ({ selectedBlog }) => {
                                                     </div>
 
                                                 </div>
-                                                {/* <div className='flex gap-2 items-center'>
+                                                {/* <div className='flex items-center gap-2'>
                                                 <FaRegComment /> <span>5</span>
                                             </div> */}
                                                 <p onClick={() => handleReplyClick(item._id)} className='text-sm cursor-pointer'>Reply</p>
@@ -259,10 +259,10 @@ const CommentBox = ({ selectedBlog }) => {
                                 </div>
                                 {
                                     activeReplyId === item?._id &&
-                                    <div className='flex gap-3 w-full px-10'>
+                                    <div className='flex w-full gap-3 px-10'>
                                         <Textarea
                                             placeholder="Reply here ..."
-                                            className="border-2 dark:border-gray-500 bg-gray-200 dark:bg-gray-700"
+                                            className="bg-gray-200 border-2 dark:border-gray-500 dark:bg-gray-700"
                                             onChange={(e) => setReplyText(e.target.value)}
                                             value={replyText}
                                         />
